@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmic Path 8.7: The Interaction Overhaul</title>
+    <style>
+      :root {
+        --gold: #d4af37;
+        --bg: #0b0d17;
+        --glass: rgba(255, 255, 255, 0.1);
+        --cyan: #00d4ff;
+        --green: #4ade80;
+        --purple: #a855f7;
+        --pink: #ff69b4;
+        --red: #ff4d4d;
+        --shield: #3b82f6;
+      }
+      body {
+        background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+        color: white;
+        font-family: "Segoe UI", sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        min-height: 100vh;
+      }
+      .card {
+        background: rgba(36, 43, 56, 0.95);
+        padding: 2rem;
+        border-radius: 20px;
+        border: 1px solid var(--gold);
+        width: 100%;
+        max-width: 480px;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+      }
+      h1 {
+        color: var(--gold);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+      input {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        background: #1a1f29;
+        border: 1px solid #444;
+        color: white;
+        border-radius: 8px;
+      }
+      button {
+        /* background: var(--gold); */
+        background-color: rgb(0, 255, 204);
+        color: #000;
+        border: none;
+        width: 100%;
+        padding: 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin: 10px 0;
+      }
+      #result {
+        margin-top: 20px;
+        text-align: left;
+        border-top: 1px solid rgba(212, 175, 55, 0.2);
+        padding-top: 20px;
+      }
+      .vibe-box {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        border-left: 4px solid var(--gold);
+      }
+      .tag {
+        font-size: 0.7rem;
+        background: var(--gold);
+        color: black;
+        padding: 2px 8px;
+        border-radius: 10px;
+        float: right;
+        font-weight: bold;
+      }
+      .section-title {
+        font-size: 0.7rem;
+        font-weight: bold;
+        color: var(--gold);
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .battery-bar {
+        background: #333;
+        height: 12px;
+        border-radius: 6px;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+      .battery-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--red), var(--green));
+        transition: width 1s;
+      }
+      .stats-grid {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 15px 0;
+      }
+      .stat-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--gold);
+        padding: 10px;
+        border-radius: 8px;
+        flex: 1;
+        text-align: center;
+      }
+      .identity-box {
+        border: 1px solid var(--cyan);
+        border-radius: 12px;
+        padding: 15px;
+        margin-top: 20px;
+        background: rgba(0, 212, 255, 0.05);
+      }
+      .highlight {
+        color: var(--cyan);
+        font-weight: bold;
+      }
+      .pink-text {
+        color: var(--pink);
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Cosmic Path 8.7</h1>
+      <h4>Created By Aditi K Chauhan</h4>
+
+      <input type="text" id="userName" placeholder="Your Full Name" />
+      <input type="date" id="userDob" />
+      <button onclick="runSoulSync()">Calculate My Soul</button>
+      <div id="result"></div>
+      <h6>(Warning: This app can read your mind!)</h6>
+    </div>
+
+    <script>
+      function runSoulSync() {
+        const name = document.getElementById("userName").value;
+        const dobInput = document.getElementById("userDob").value;
+        if (!name || !dobInput) return;
+
+        const dob = new Date(dobInput);
+        const nameVal = name.split("").reduce((a, b) => a + b.charCodeAt(0), 0);
+        // Deep seed logic for variety
+        const seed = nameVal * (dob.getDate() + 3) + dob.getMonth() * 19;
+
+        const relationships = [
+          "Your Best Friend / BFF",
+          "A Childhood Friend who knows your secrets",
+          "A Sibling or Cousin",
+          "Your Lover / Potential Partner",
+          "An old rival you actually respect",
+          "A Coach or Mentor",
+          "An Uncle / Aunt who gives real advice",
+          "A mysterious stranger",
+        ];
+
+        const varietyInteractions = [
+          "sharing a deep-seated secret you've held onto.",
+          "planning a sudden trip or spontaneous escape.",
+          "settling an old debate that never got resolved.",
+          "revisiting a childhood promise you forgot about.",
+          "uncovering a hidden truth about your family history.",
+          "finally having that necessary reality-check conversation.",
+          "collaborating on a wild new creative idea.",
+          "laughing about a shared memory that only you two get.",
+        ];
+
+        const thoughts = [
+          "I'm ready for the version of my life that matches my potential.",
+          "Silence is my biggest power move this week.",
+          "I wonder if they realize how much I'm holding back.",
+          "I'm done being the only one putting in the 'Bestie' energy.",
+          "I'm building a life they won't even have access to later.",
+        ];
+
+        document.getElementById("result").innerHTML = `
+            <div style="margin-bottom:15px;"><strong>${name}</strong> <span class="tag">SYNCED</span></div>
+            
+            <div class="vibe-box" style="border-left-color: var(--pink);">
+                <span class="section-title" style="color:var(--pink)">Unspoken Words</span>
+                <span class="pink-text">MOOD: SHARP</span><br>'${
+                  thoughts[seed % thoughts.length]
+                }'
+            </div>
+
+          
+
+            <div class="vibe-box" style="border-left-color: var(--cyan);">
+                <span class="section-title" style="color:var(--cyan)">Social Forecast</span>
+                <strong>Occupying your mind:</strong> <span class="highlight">${
+                  relationships[seed % relationships.length]
+                }</span><br>
+                <strong>The Flow:</strong> For <span class="highlight">${
+                  varietyInteractions[seed % varietyInteractions.length]
+                }</span>
+            </div>
+
+            <div class="vibe-box" style="border-left-color: var(--purple);">
+                <span class="section-title" style="color:var(--purple)">Legacy Meter</span>
+                <strong>Soul Impact: ${seed % 100}%</strong>
+                <div class="battery-bar" style="height:8px;"><div class="battery-fill" style="width:${
+                  seed % 100
+                }%; background:var(--purple);"></div></div>
+            </div>
+
+            <div class="vibe-box">
+                <span class="section-title">Social Battery</span>
+                <strong>${60 + (seed % 40)}%</strong>
+                <div class="battery-bar"><div class="battery-fill" style="width:${
+                  60 + (seed % 40)
+                }%"></div></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card"><span class="section-title">Lucky #</span>${
+                  seed % 99
+                }</div>
+                <div class="stat-card"><span class="section-title">Power Hour</span>${
+                  (seed % 12) + 1
+                }PM</div>
+                <div class="stat-card"><span class="section-title">Crystal</span>Lapis Lazuli</div>
+            </div>
+
+          
+        `;
+      }
+
+      function checkSync() {
+        document.getElementById("syncResult").innerHTML =
+          "SYNC COMPLETE: Frequency Alignment found.";
+      }
+    </script>
+  </body>
+</html>
