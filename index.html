@@ -3,18 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cosmic Path 8.7: The Interaction Overhaul</title>
+    <title>Cosmic Path 9.1: Relationship Sync</title>
     <style>
       :root {
         --gold: #d4af37;
         --bg: #0b0d17;
-        --glass: rgba(255, 255, 255, 0.1);
+        --glass: rgba(255, 255, 255, 0.12);
         --cyan: #00d4ff;
         --green: #4ade80;
         --purple: #a855f7;
         --pink: #ff69b4;
-        --red: #ff4d4d;
-        --shield: #3b82f6;
+        --shadow-red: #ff4d4d;
       }
       body {
         background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
@@ -22,88 +21,109 @@
         font-family: "Segoe UI", sans-serif;
         display: flex;
         justify-content: center;
-        padding: 20px;
+        align-items: flex-start;
         min-height: 100vh;
+        margin: 0;
+        padding: 20px;
       }
       .card {
-        background: rgba(36, 43, 56, 0.95);
-        padding: 2rem;
+        background: var(--glass);
+        padding: 2.5rem;
         border-radius: 20px;
         border: 1px solid var(--gold);
+        backdrop-filter: blur(12px);
         width: 100%;
-        max-width: 480px;
+        max-width: 500px;
         text-align: center;
-        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
       }
       h1 {
         color: var(--gold);
         letter-spacing: 2px;
-        text-transform: uppercase;
-        margin-bottom: 20px;
+        font-size: 1.6rem;
+        margin-bottom: 5px;
+      }
+      h4 {
+        margin: 0 0 20px 0;
+        color: #888;
+        font-weight: normal;
+        font-size: 0.9rem;
       }
       input {
         width: 100%;
         padding: 12px;
         margin: 8px 0;
-        background: #1a1f29;
-        border: 1px solid #444;
+        box-sizing: border-box;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid #555;
         color: white;
-        border-radius: 8px;
+        border-radius: 10px;
       }
       button {
-        /* background: var(--gold); */
         background-color: rgb(0, 255, 204);
         color: #000;
         border: none;
         width: 100%;
-        padding: 14px;
-        border-radius: 8px;
+        padding: 15px;
+        border-radius: 10px;
         cursor: pointer;
         font-weight: bold;
         text-transform: uppercase;
-        margin: 10px 0;
+        margin: 12px 0;
+        transition: 0.3s;
+      }
+      button:hover {
+        filter: brightness(1.2);
+        transform: scale(1.02);
       }
       #result {
         margin-top: 20px;
         text-align: left;
-        border-top: 1px solid rgba(212, 175, 55, 0.2);
+        border-top: 1px solid rgba(212, 175, 55, 0.3);
         padding-top: 20px;
       }
+      .section-title {
+        color: var(--gold);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        display: block;
+        font-weight: bold;
+      }
       .vibe-box {
-        background: rgba(255, 255, 255, 0.05);
-        padding: 15px;
+        background: rgba(0, 0, 0, 0.25);
+        padding: 14px;
         border-radius: 12px;
         margin-bottom: 12px;
         border-left: 4px solid var(--gold);
       }
       .tag {
-        font-size: 0.7rem;
+        font-size: 0.8rem;
         background: var(--gold);
         color: black;
-        padding: 2px 8px;
-        border-radius: 10px;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-weight: bold;
         float: right;
-        font-weight: bold;
-      }
-      .section-title {
-        font-size: 0.7rem;
-        font-weight: bold;
-        color: var(--gold);
-        text-transform: uppercase;
-        display: block;
-        margin-bottom: 4px;
       }
       .battery-bar {
         background: #333;
-        height: 12px;
-        border-radius: 6px;
+        height: 10px;
+        border-radius: 5px;
         margin-top: 8px;
         overflow: hidden;
       }
       .battery-fill {
         height: 100%;
-        background: linear-gradient(90deg, var(--red), var(--green));
+        background: linear-gradient(90deg, var(--shadow-red), var(--green));
         transition: width 1s;
+      }
+      .highlight {
+        color: var(--cyan);
+        font-weight: bold;
+      }
+      .pink-text {
+        color: var(--pink);
+        font-weight: bold;
       }
       .stats-grid {
         display: flex;
@@ -119,114 +139,174 @@
         flex: 1;
         text-align: center;
       }
-      .identity-box {
-        border: 1px solid var(--cyan);
-        border-radius: 12px;
-        padding: 15px;
-        margin-top: 20px;
-        background: rgba(0, 212, 255, 0.05);
-      }
-      .highlight {
-        color: var(--cyan);
-        font-weight: bold;
-      }
-      .pink-text {
-        color: var(--pink);
-        font-weight: bold;
-      }
     </style>
   </head>
   <body>
     <div class="card">
-      <h1>Cosmic Path 8.7</h1>
+      <h1>Cosmic Path 9.1</h1>
       <h4>Created By Aditi K Chauhan</h4>
-       
-
-      <input type="text" id="userName" placeholder="Your Full Name" />
-      <input type="date" id="userDob" />
-      <button onclick="runSoulSync()">Calculate My Soul</button>
+      <input type="text" id="name" placeholder="Full Name" />
+      <input type="date" id="dob" />
+      <button onclick="getFullReading()">Calculate My Soul</button>
       <div id="result"></div>
+      <h5>Readings recalculate every hour.</h5>
       <h6>(Warning: This app can read your mind!)</h6>
-      <h5>Daily Mind Reading. Each day might have a different reading.</h5>
     </div>
 
     <script>
-      function runSoulSync() {
-        const name = document.getElementById("userName").value;
-        const dobInput = document.getElementById("userDob").value;
-        if (!name || !dobInput) return;
+      function getFullReading() {
+        const nameInput = document.getElementById("name").value;
+        const dobStr = document.getElementById("dob").value;
+        const resultDiv = document.getElementById("result");
+        if (!nameInput || !dobStr) return;
 
-        const dob = new Date(dobInput);
-        const nameVal = name.split("").reduce((a, b) => a + b.charCodeAt(0), 0);
-        // Deep seed logic for variety
-        const seed = nameVal * (dob.getDate() + 3) + dob.getMonth() * 19;
-
-        const relationships = [
-          "Your Best Friend / BFF",
-          "A Childhood Friend who knows your secrets",
-          "A Sibling or Cousin",
-          "Your Lover / Potential Partner",
-          "An old rival you actually respect",
-          "A Coach or Mentor",
-          "An Uncle / Aunt who gives real advice",
-          "A mysterious stranger",
-        ];
-
-        const varietyInteractions = [
-          "sharing a deep-seated secret you've held onto.",
-          "planning a sudden trip or spontaneous escape.",
-          "settling an old debate that never got resolved.",
-          "revisiting a childhood promise you forgot about.",
-          "uncovering a hidden truth about your family history.",
-          "finally having that necessary reality-check conversation.",
-          "collaborating on a wild new creative idea.",
-          "laughing about a shared memory that only you two get.",
-        ];
+        const dob = new Date(dobStr);
+        const currentHour = new Date().getHours();
+        const nameVal = nameInput
+          .split("")
+          .reduce((a, b) => a + b.charCodeAt(0), 0);
+        const seed = nameVal + dob.getDate() + dob.getMonth() + currentHour;
 
         const thoughts = [
-          "I'm ready for the version of my life that matches my potential.",
-          "Silence is my biggest power move this week.",
-          "I wonder if they realize how much I'm holding back.",
-          "I'm done being the only one putting in the 'Bestie' energy.",
-          "I'm building a life they won't even have access to later.",
+          "I'm done playing a character.",
+          "Success is my only closure.",
+          "I see true intentions.",
+          "Building a life you won't access.",
+          "Silence is a strategic pause.",
+          "Outgrowing old versions of people.",
+          "Kindness isn't weakness.",
+          "I see every move they make.",
+          "Protecting peace over reputation.",
+          "Energy is too expensive for cheap talk.",
+          "The one everyone goes to, but no one checks on.",
+          "Building my own table.",
+          "I've already moved on.",
+          "They don't know what I've sacrificed.",
+          "Success will be my loudest reply.",
+          "Exactly where I'm supposed to be.",
+          "Main character energy activated.",
+          "Stopped explaining to closed minds.",
+          "Intuition hasn't missed yet.",
+          "Holding it all together.",
         ];
 
-        document.getElementById("result").innerHTML = `
-            <div style="margin-bottom:15px;"><strong>${name}</strong> <span class="tag">SYNCED</span></div>
+        const shadows = [
+          "Fear of being misunderstood.",
+          "Avoiding the 'big' conversation.",
+          "Hiding true ambition.",
+          "Doubt about a past choice.",
+          "Resistance to change.",
+          "Anxiety about being seen.",
+          "Fear of success-linked loneliness.",
+          "Suppressing anger for 'fake' peace.",
+          "Falling behind an invisible timeline.",
+          "Avoiding the internal mirror.",
+          "Fear of being 'too much'.",
+          "Holding grudges for safety.",
+          "Second-guessing your gut.",
+          "Childhood promise unkept.",
+          "Stranger in your social circle.",
+          "Afraid to ask for your worth.",
+          "Hiding behind achievement.",
+          "Fear of peak being behind you.",
+          "Avoiding the quiet.",
+          "Fear of being truly seen.",
+        ];
+
+        // EXPANDED RELATIONSHIP POOL
+        const connections = [
+          "Best Friend (BFF)",
+          "Partner / Lover",
+          "Enemy / Rival",
+          "Childhood Bestie",
+          "Future Soulmate",
+          "Secret Admirer",
+          "Mentor / Teacher",
+          "Sibling / Cousin",
+          "Fake Friend (Watch out)",
+          "Work/School Associate",
+          "The 'One' who got away",
+          "Parent / Guardian",
+          "Unexpected Ally",
+          "A Past-Life Connection",
+          "Your Biggest Hater",
+          "A childhood hero",
+          "Your future self",
+          "The person you last thought of",
+          "A neighbor with a secret",
+          "A soul-bonded twin",
+        ];
+
+        const summaries = [
+          "Patience is being rewarded.",
+          "A secret admirer is close.",
+          "Bold moves, easy tomorrow.",
+          "Trust the redirection.",
+          "A major talk is coming.",
+          "Energy is coming home.",
+          "Someone misses you deeply.",
+          "Your gut is 100% right.",
+          "A cycle is ending.",
+          "Legacy built in silence.",
+          "Don't lower your standards.",
+          "A mysterious 'Yes' is coming.",
+          "Truth revealed by sunset.",
+          "Social battery needs a charge.",
+          "Don't look back.",
+          "Breakthrough is near.",
+          "Sudden invitation incoming.",
+          "You outgrew that room.",
+          "You are the lead role.",
+          "They are thinking of you too.",
+        ];
+
+        const interactionTypes = [
+          "sharing a deep-seated secret.",
+          "settling an old debate.",
+          "planning a spontaneous trip.",
+          "revisiting a childhood promise.",
+          "uncovering a hidden truth.",
+          "a reality-check conversation.",
+          "collaborating on a wild idea.",
+          "laughing at a memory only you two get.",
+        ];
+
+        const thought = thoughts[seed % 20];
+        const shadow = shadows[seed % 20];
+        const person = connections[seed % 20];
+        const summary = summaries[seed % 20];
+        const interaction = interactionTypes[seed % 8];
+        const battery = (seed % 40) + 60;
+
+        resultDiv.innerHTML = `
+            <div style="margin-bottom:15px;"><strong>${nameInput}</strong> <span class="tag">SYNCED</span></div>
             
             <div class="vibe-box" style="border-left-color: var(--pink);">
                 <span class="section-title" style="color:var(--pink)">Unspoken Words</span>
-                <span class="pink-text">MOOD: SHARP</span><br>'${
-                  thoughts[seed % thoughts.length]
-                }'
+                <span class="pink-text">MOOD: LUCID</span><br>'${thought}'
             </div>
 
-          
+            <div class="vibe-box" style="border-left-color: var(--shadow-red); background: rgba(255, 77, 77, 0.1);">
+                <span class="section-title" style="color:var(--shadow-red)">Shadow Sync</span>
+                <strong>Internal Block:</strong> ${shadow}
+            </div>
 
             <div class="vibe-box" style="border-left-color: var(--cyan);">
                 <span class="section-title" style="color:var(--cyan)">Social Forecast</span>
-                <strong>Occupying your mind:</strong> <span class="highlight">${
-                  relationships[seed % relationships.length]
-                }</span><br>
-                <strong>The Flow:</strong> For <span class="highlight">${
-                  varietyInteractions[seed % varietyInteractions.length]
-                }</span>
+                <strong>Thinking of:</strong> <span class="highlight">${person}</span><br>
+                <strong>The Flow:</strong> For ${interaction}
             </div>
 
             <div class="vibe-box" style="border-left-color: var(--purple);">
                 <span class="section-title" style="color:var(--purple)">Legacy Meter</span>
                 <strong>Soul Impact: ${seed % 100}%</strong>
-                <div class="battery-bar" style="height:8px;"><div class="battery-fill" style="width:${
-                  seed % 100
-                }%; background:var(--purple);"></div></div>
+                <div class="legacy-meter" style="width: ${seed % 100}%"></div>
             </div>
 
             <div class="vibe-box">
                 <span class="section-title">Social Battery</span>
-                <strong>${60 + (seed % 40)}%</strong>
-                <div class="battery-bar"><div class="battery-fill" style="width:${
-                  60 + (seed % 40)
-                }%"></div></div>
+                <strong>${battery}%</strong>
+                <div class="battery-bar"><div class="battery-fill" style="width:${battery}%"></div></div>
             </div>
 
             <div class="stats-grid">
@@ -239,13 +319,22 @@
                 <div class="stat-card"><span class="section-title">Crystal</span>Lapis Lazuli</div>
             </div>
 
-          
+            
+
+            <div class="vibe-box" style="text-align:center; background:rgba(212,175,55,0.05); margin-top:15px;">
+                <span class="section-title">Today's Vibe Summary</span>
+                "${summary}"
+            </div>
         `;
       }
 
       function checkSync() {
-        document.getElementById("syncResult").innerHTML =
-          "SYNC COMPLETE: Frequency Alignment found.";
+        const target = document.getElementById("target").value;
+        if (!target) return;
+        const resonance = 80 + (target.length % 20);
+        document.getElementById(
+          "syncResult"
+        ).innerHTML = `RESONANCE: ${resonance}%<br>Energy: "Paths are currently converging."`;
       }
     </script>
   </body>
